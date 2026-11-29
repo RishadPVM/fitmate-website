@@ -1,0 +1,366 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icons from '../components/Icons.astro';
+import { GYM_OWNER_BENEFITS, HOW_IT_WORKS, PRICING_MODEL, SITE } from '../config/site';
+import DownloadSection from '../components/DownloadSection.astro';
+
+const gymFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'How does FitMate track gym attendance for owners?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'FitMate generates a live 30-second rotating QR code during active attendance sessions and also lets staff record manual entries with a reason note whenever needed.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How does FitMate help prevent missed membership renewals?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Owners can filter Active and Expiring Soon members, view remaining plan days on each profile, and renew memberships in a few taps while keeping transaction records organized.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Do gym members have to pay to use FitMate?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No. FitMate is 100% free for gym members. Gyms pay a simple monthly subscription for the FitMate platform.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Gym Management Software & Attendance App | FitMate for Gyms"
+  description="Run gym operations with QR attendance, membership plans, active/expiring tracking, notices, and group chat on one simple monthly gym subscription."
+  canonicalPath="/for-gyms/"
+  isHome={false}
+  breadcrumbLabel="For Gym Owners"
+  extraSchemas={[gymFaqSchema]}
+>
+  <section class="page-hero" aria-labelledby="for-gyms-heading">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">For Gym Owners</span>
+      </nav>
+
+      <div class="page-hero__grid">
+        <div class="page-hero__content">
+          <span class="status-pill status-pill--blue">Gym Management App · iOS &amp; Android</span>
+          <h1 id="for-gyms-heading" class="display-title">
+            Membership Management &amp; QR Attendance Built for Real Gyms.
+          </h1>
+          <p class="lead">
+            Stop juggling paper check-in books, scattered renewal reminders, and messy group threads. FitMate gives your
+            club one mobile operating system—with a simple monthly gym subscription and free access for every member.
+          </p>
+          <div class="page-hero__ctas">
+            <a href="#gym-subscribe-anchor" class="btn btn--primary">
+              See Gym Plan
+              <Icons name="arrow-right" size={16} />
+            </a>
+            <a href="#download" class="btn btn--secondary">Download App</a>
+          </div>
+        </div>
+
+        <aside class="surface-card owner-summary-card" aria-label="Included in FitMate for Gyms">
+          <span class="owner-summary-card__kicker">Active MVP Capabilities</span>
+          <h2 class="owner-summary-card__title">What Your Gym Gets Today</h2>
+          <ul class="owner-summary-list">
+            <li><Icons name="check" size={16} /> Live 30-second rotating QR attendance + manual entry</li>
+            <li><Icons name="check" size={16} /> Custom membership plans &amp; one-tap renewals</li>
+            <li><Icons name="check" size={16} /> Active vs. Expiring Soon member filters</li>
+            <li><Icons name="check" size={16} /> Printable A4 QR join poster for your entrance</li>
+            <li><Icons name="check" size={16} /> Gym-wide group chat, 1-to-1 chat &amp; notices</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="owner-benefits-heading">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">Why Gyms Switch to FitMate</span>
+        <h2 id="owner-benefits-heading" class="display-title">Less Admin. Better Member Retention.</h2>
+        <p class="lead">
+          Every workflow in FitMate is designed to run cleanly from your phone on the gym floor.
+        </p>
+      </div>
+
+      <div class="subpage-grid">
+        {GYM_OWNER_BENEFITS.map((item, idx) => (
+          <article class="surface-card subpage-card" data-reveal style={`--reveal-delay: ${(idx % 3) * 65}ms`}>
+            <span class="subpage-card__icon" aria-hidden="true">
+              <Icons name={item.icon} size={20} />
+            </span>
+            <h3 class="subpage-card__title">{item.title}</h3>
+            <p class="subpage-card__desc">{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="owner-steps-heading">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">Onboarding Flow</span>
+        <h2 id="owner-steps-heading" class="display-title">Launch Your Club on FitMate in 4 Steps.</h2>
+      </div>
+
+      <ol class="owner-steps-grid">
+        {HOW_IT_WORKS.gyms.map((item, idx) => (
+          <li class="surface-card owner-step" data-reveal style={`--reveal-delay: ${idx * 70}ms`}>
+            <span class="owner-step__num tabular-nums">{item.step}</span>
+            <h3 class="owner-step__title">{item.title}</h3>
+            <p class="owner-step__desc">{item.description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="gym-subscribe-anchor" class="section section--alt" aria-labelledby="gym-plan-heading">
+    <div class="container container--narrow">
+      <div class="surface-card gym-plan-box" data-reveal>
+        <span class="status-pill status-pill--blue">Simple Monthly Plan</span>
+        <h2 id="gym-plan-heading" class="display-title">Simple Monthly Subscription for Gyms.</h2>
+        <p class="lead">
+          Your gym pays one straightforward monthly subscription. Your members always use FitMate 100% free on iOS and Android.
+        </p>
+
+        <div class="subscribe-slot">
+          <div class="subscribe-slot__head">
+            <Icons name="lock" size={16} />
+            <strong>{PRICING_MODEL.gymCard.ctaPlaceholderTitle}</strong>
+          </div>
+          <p>{PRICING_MODEL.gymCard.ctaPlaceholderNote}</p>
+          <div class="subscribe-slot__actions">
+            <button type="button" class="btn btn--primary" data-store-modal-trigger="gym-subscribe">
+              {PRICING_MODEL.gymCard.ctaLabel}
+            </button>
+            <a href="/" class="btn btn--secondary">Back to Overview</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <DownloadSection />
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding-top: calc(var(--nav-height) + 2.5rem);
+    padding-bottom: clamp(3.5rem, 6vw, 5rem);
+  }
+
+  .page-hero__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .page-hero__grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    }
+  }
+
+  .page-hero__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .page-hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    padding-top: 0.25rem;
+  }
+
+  .owner-summary-card {
+    padding: clamp(1.5rem, 3vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-color: var(--border-strong);
+  }
+
+  .owner-summary-card__kicker {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-primary);
+  }
+
+  .owner-summary-card__title {
+    font-size: 1.35rem;
+  }
+
+  .owner-summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.78rem;
+  }
+
+  .owner-summary-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.94rem;
+    color: var(--text-primary);
+  }
+
+  .owner-summary-list svg {
+    color: var(--accent-lime);
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+
+  .subpage-grid {
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  @media (min-width: 640px) {
+    .subpage-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .subpage-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .subpage-card {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .subpage-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.8rem;
+    background: rgba(163, 192, 255, 0.12);
+    color: var(--accent-primary);
+  }
+
+  .subpage-card__title {
+    font-size: 1.1rem;
+  }
+
+  .subpage-card__desc {
+    font-size: 0.92rem;
+    line-height: 1.58;
+  }
+
+  .owner-steps-grid {
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  @media (min-width: 640px) {
+    .owner-steps-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .owner-steps-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .owner-step {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .owner-step__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 0.7rem;
+    background: rgba(163, 192, 255, 0.14);
+    color: var(--accent-primary);
+    font-family: var(--font-display);
+    font-weight: 800;
+  }
+
+  .owner-step__title {
+    font-size: 1.1rem;
+  }
+
+  .owner-step__desc {
+    font-size: 0.92rem;
+    line-height: 1.58;
+  }
+
+  .gym-plan-box {
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.15rem;
+  }
+
+  .subscribe-slot {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 1.25rem;
+    border-radius: 1rem;
+    background: rgba(14, 14, 17, 0.72);
+    border: 1px dashed rgba(163, 192, 255, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .subscribe-slot__head {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--accent-primary);
+    font-family: var(--font-display);
+  }
+
+  .subscribe-slot p {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .subscribe-slot__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>

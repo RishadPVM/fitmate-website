@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HealthBmiSection from '../components/HealthBmiSection.astro';
+import DownloadSection from '../components/DownloadSection.astro';
+import { SITE } from '../config/site';
+
+const bmiAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'FitMate BMI Calculator',
+  url: new URL('/bmi-calculator/', SITE.siteUrl).toString(),
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Any (Web Browser), iOS, Android',
+  isAccessibleForFree: true,
+  description:
+    'Free browser-based Body Mass Index (BMI) calculator supporting metric (cm/kg) and US units (ft/in/lbs) with standard adult screening ranges.',
+};
+
+const bmiFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What is the BMI formula?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Body Mass Index (BMI) is calculated as weight in kilograms divided by height in meters squared: BMI = Weight (kg) / Height (m)².',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What is a normal BMI range for adults?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'For adults, standard screening categories classify a BMI from 18.5 to 24.9 as the normal weight reference range.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="BMI Calculator for Men & Women — Check Healthy Range | FitMate"
+  description="Calculate your Body Mass Index (BMI) instantly in metric (cm/kg) or US units (ft/lbs). See adult BMI categories, healthy weight range, and clear screening context."
+  canonicalPath="/bmi-calculator/"
+  isHome={false}
+  breadcrumbLabel="BMI Calculator"
+  extraSchemas={[bmiAppSchema, bmiFaqSchema]}
+>
+  <section class="bmi-page-hero" aria-labelledby="bmi-page-heading">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">BMI Calculator</span>
+      </nav>
+
+      <div class="bmi-page-hero__inner">
+        <span class="status-pill status-pill--blue">Free Screening Tool · Metric &amp; US Units</span>
+        <h1 id="bmi-page-heading" class="display-title">
+          Free BMI Calculator &amp; Healthy Weight Range Guide.
+        </h1>
+        <p class="lead">
+          Calculate your Body Mass Index using Weight (kg) ÷ Height (m)². Everything runs locally inside your browser—no
+          sign-up required and zero data stored.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <HealthBmiSection isStandalone={true} />
+  <DownloadSection />
+</BaseLayout>
+
+<style>
+  .bmi-page-hero {
+    padding-top: calc(var(--nav-height) + 2.5rem);
+    padding-bottom: 1rem;
+  }
+
+  .bmi-page-hero__inner {
+    max-width: 46rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.15rem;
+  }
+</style>

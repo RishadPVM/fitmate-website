@@ -1,11 +1,11 @@
 {
-  "name": "FitMate",
+  "name": "FitMate — Gym Management & Member App",
   "short_name": "FitMate",
-  "description": "Your Fitness Journey. Better Connected.",
+  "description": "Smart gym attendance, membership management, gym community chat, and BMI tracking on iOS and Android.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#090B10",
-  "theme_color": "#090B10",
+  "background_color": "#0E0E11",
+  "theme_color": "#0E0E11",
   "icons": [
     {
       "src": "/icon-192.png",
@@ -16,6 +16,12 @@
       "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

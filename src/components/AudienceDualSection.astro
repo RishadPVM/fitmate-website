@@ -1,0 +1,259 @@
+---
+import { GYM_OWNER_BENEFITS, MEMBER_BENEFITS } from '../config/site';
+import Icons from './Icons.astro';
+import OptimizedImage from './OptimizedImage.astro';
+---
+
+<section id="for-gyms" class="section section--alt audience-section" aria-labelledby="gyms-heading">
+  <div class="container">
+    <div class="audience-header" data-reveal>
+      <div class="section-header">
+        <span class="eyebrow">For Gym Owners &amp; Managers</span>
+        <h2 id="gyms-heading" class="display-title">
+          Ditch the Register. Know Every Member’s Status in Seconds.
+        </h2>
+        <p class="lead">
+          Digital attendance and membership tracking mean less paperwork, fewer missed renewals, and a gym community that actually stays connected.
+        </p>
+      </div>
+      <div class="audience-header__cta">
+        <a href="/for-gyms/" class="btn btn--secondary">
+          Explore Gym Owner Tools
+          <Icons name="arrow-right" size={16} />
+        </a>
+      </div>
+    </div>
+
+    <div class="benefit-cards-grid">
+      {GYM_OWNER_BENEFITS.map((item, idx) => (
+        <article class="surface-card audience-card" data-reveal style={`--reveal-delay: ${(idx % 3) * 70}ms`}>
+          <span class="audience-card__icon" aria-hidden="true">
+            <Icons name={item.icon} size={20} />
+          </span>
+          <h3 class="audience-card__title">{item.title}</h3>
+          <p class="audience-card__desc">{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="for-members" class="section audience-section" aria-labelledby="members-heading">
+  <div class="container">
+    <div class="members-layout">
+      <div class="members-media" data-reveal>
+        <div class="members-media__frame">
+          <OptimizedImage
+            name="intro-studio"
+            alt="Gym member wrapping wrists before a training session"
+            width={896}
+            height={1200}
+            sizes="(max-width: 960px) 100vw, 38vw"
+            class="members-media__picture"
+            imgClass="members-media__img"
+          />
+          <div class="members-media__overlay" aria-hidden="true"></div>
+          <div class="members-media__badge">
+            <span class="status-pill status-pill--lime">100% Free Forever</span>
+            <p>Check-ins, membership status, gym chat &amp; BMI—zero app fee for members.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="members-content">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">For Gym Members</span>
+          <h2 id="members-heading" class="display-title">
+            Your Free Gym Companion for Consistency &amp; Community.
+          </h2>
+          <p class="lead">
+            Show up, scan in, chat with your club, and track your BMI—all without paying a single rupee or dollar for the app.
+          </p>
+        </div>
+
+        <div class="members-cards-grid">
+          {MEMBER_BENEFITS.map((item, idx) => (
+            <article class="surface-card audience-card" data-reveal style={`--reveal-delay: ${(idx % 2) * 70}ms`}>
+              <span class="audience-card__icon audience-card__icon--lime" aria-hidden="true">
+                <Icons name={item.icon} size={20} />
+              </span>
+              <h3 class="audience-card__title">{item.title}</h3>
+              <p class="audience-card__desc">{item.description}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="members-actions" data-reveal>
+          <a href="#download" class="btn btn--primary">
+            Get FitMate Free
+            <Icons name="arrow-right" size={16} />
+          </a>
+          <a href="/for-members/" class="btn btn--secondary">
+            See Member Benefits
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .audience-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+  }
+
+  @media (min-width: 960px) {
+    .audience-header {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+  }
+
+  .audience-header__cta {
+    flex-shrink: 0;
+  }
+
+  .benefit-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  @media (min-width: 640px) {
+    .benefit-cards-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .benefit-cards-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .audience-card {
+    padding: 1.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .audience-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .audience-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.8rem;
+    background: rgba(163, 192, 255, 0.12);
+    border: 1px solid rgba(163, 192, 255, 0.25);
+    color: var(--accent-primary);
+  }
+
+  .audience-card__icon--lime {
+    background: rgba(57, 255, 20, 0.1);
+    border-color: rgba(57, 255, 20, 0.28);
+    color: var(--accent-lime);
+  }
+
+  .audience-card__title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .audience-card__desc {
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  /* Members split layout */
+  .members-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 4.5vw, 3.75rem);
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .members-layout {
+      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    }
+  }
+
+  .members-media__frame {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    border: 1px solid var(--border-divider);
+    background: var(--bg-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  :global(.members-media__picture) {
+    display: block;
+    aspect-ratio: 3 / 4;
+  }
+
+  :global(.members-media__img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .members-media__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(14, 14, 17, 0.05) 35%, rgba(14, 14, 17, 0.92) 100%);
+  }
+
+  .members-media__badge {
+    position: absolute;
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .members-media__badge p {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.45;
+  }
+
+  .members-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.85rem;
+  }
+
+  .members-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .members-cards-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .members-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+</style>

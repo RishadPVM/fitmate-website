@@ -3,8 +3,12 @@ import { SITE } from '../config/site';
 
 const pages = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
-  { path: '/privacy/', priority: '0.4', changefreq: 'monthly' },
-  { path: '/terms/', priority: '0.4', changefreq: 'monthly' },
+  { path: '/for-gyms/', priority: '0.9', changefreq: 'weekly' },
+  { path: '/for-members/', priority: '0.9', changefreq: 'weekly' },
+  { path: '/bmi-calculator/', priority: '0.85', changefreq: 'monthly' },
+  { path: '/faq/', priority: '0.8', changefreq: 'monthly' },
+  { path: '/privacy/', priority: '0.3', changefreq: 'yearly' },
+  { path: '/terms/', priority: '0.3', changefreq: 'yearly' },
 ];
 
 export const GET: APIRoute = () => {

@@ -1,28 +1,30 @@
 :root {
-  /* Core Brand Color Palette */
-  --bg-primary: #090B10;
-  --bg-secondary: #11151D;
-  --bg-card: #171C27;
-  --bg-card-elevated: #1D2331;
+  /* Core Brand Color Palette — aligned with FitMate Mobile App (AppColors) */
+  --bg-primary: #0E0E11;
+  --bg-secondary: #131318;
+  --bg-card: #18181B;
+  --bg-card-elevated: #212126;
+  --bg-surface-light: #2A2A2A;
   --accent-primary: #A3C0FF;
-  --accent-secondary: #789CEB;
+  --accent-secondary: #769BFF;
+  --accent-lime: #39FF14;
+  --chat-sent: #819BD2;
   --text-primary: #FFFFFF;
-  --text-secondary: #A5ADBC;
-  --text-muted: #70798A;
-  --text-subtle: #8C95A6;
+  --text-secondary: #D4D4D8;
+  --text-muted: #A1A1AA;
 
   /* Borders & Ambient Surfaces */
-  --border-subtle: rgba(163, 192, 255, 0.11);
+  --border-divider: #27272A;
+  --border-subtle: rgba(163, 192, 255, 0.14);
   --border-card: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(163, 192, 255, 0.28);
-  --ambient-blue-soft: rgba(163, 192, 255, 0.09);
-  --ambient-blue-deep: rgba(120, 156, 235, 0.07);
+  --border-strong: rgba(163, 192, 255, 0.34);
+  --border-lime: rgba(57, 255, 20, 0.35);
 
-  /* BMI Semantic Scale Colors (calibrated for WCAG legibility on dark surfaces) */
-  --bmi-underweight: #7CC4FF;
-  --bmi-normal: #5EEAD4;
+  /* BMI Semantic Scale Colors (calibrated for WCAG AA on #18181B / #0E0E11) */
+  --bmi-underweight: #64B5F6;
+  --bmi-normal: #39FF14;
   --bmi-overweight: #FBBF24;
-  --bmi-obesity: #FB7185;
+  --bmi-obesity: #FF6B6B;
 
   /* Typography */
   --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -35,25 +37,36 @@
   --text-lg: 1.125rem;
   --text-xl: 1.25rem;
   --text-2xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
-  --text-3xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
-  --text-4xl: clamp(2.05rem, 1.6rem + 2.3vw, 3.5rem);
-  --text-hero: clamp(2.15rem, 1.4rem + 3.9vw, 4.75rem);
+  --text-3xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.45rem);
+  --text-4xl: clamp(2rem, 1.55rem + 2.2vw, 3.35rem);
+  --text-hero: clamp(2.25rem, 1.45rem + 3.8vw, 4.5rem);
 
-  /* Spacing & Layout */
-  --container-max: 1280px;
+  /* Spacing & Layout Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --container-max: 1260px;
   --container-narrow: 920px;
-  --gutter: clamp(1.125rem, 3vw, 2.5rem);
-  --section-py: clamp(4.5rem, 8vw, 8.5rem);
+  --gutter: clamp(1.125rem, 3vw, 2.25rem);
+  --section-py: clamp(4rem, 7.5vw, 7.25rem);
+
   --radius-sm: 0.625rem;
   --radius-md: 1rem;
-  --radius-lg: 1.5rem;
-  --radius-xl: 2rem;
+  --radius-lg: 1.35rem;
+  --radius-xl: 1.85rem;
   --radius-pill: 9999px;
 
   /* Motion Curves & Shadows */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
-  --shadow-card: 0 24px 60px -20px rgba(0, 0, 0, 0.65);
-  --shadow-blue: 0 18px 50px -15px rgba(120, 156, 235, 0.25);
+  --shadow-card: 0 22px 54px -20px rgba(0, 0, 0, 0.72);
+  --shadow-blue: 0 18px 44px -14px rgba(163, 192, 255, 0.28);
   --nav-height: 4.75rem;
 }

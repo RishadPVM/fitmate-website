@@ -18,7 +18,7 @@ const { appStoreUrl, googlePlayUrl } = SITE.stores;
       target="_blank"
       rel="noopener noreferrer"
       class="store-badge"
-      aria-label="Download FitMate on the Apple App Store"
+      aria-label="Download on the App Store — FitMate for iOS"
     >
       <Icons name="apple" size={variant === 'compact' ? 20 : 24} class="store-badge__icon" />
       <span class="store-badge__copy">
@@ -31,7 +31,7 @@ const { appStoreUrl, googlePlayUrl } = SITE.stores;
       type="button"
       class="store-badge"
       data-store-modal-trigger="ios"
-      aria-label="Download FitMate on the Apple App Store"
+      aria-label="Download on the App Store — FitMate for iOS"
     >
       <Icons name="apple" size={variant === 'compact' ? 20 : 24} class="store-badge__icon" />
       <span class="store-badge__copy">
@@ -47,7 +47,7 @@ const { appStoreUrl, googlePlayUrl } = SITE.stores;
       target="_blank"
       rel="noopener noreferrer"
       class="store-badge"
-      aria-label="Get FitMate on Google Play"
+      aria-label="Get it on Google Play — FitMate for Android"
     >
       <Icons name="play-store" size={variant === 'compact' ? 20 : 24} class="store-badge__icon" />
       <span class="store-badge__copy">
@@ -60,7 +60,7 @@ const { appStoreUrl, googlePlayUrl } = SITE.stores;
       type="button"
       class="store-badge"
       data-store-modal-trigger="android"
-      aria-label="Get FitMate on Google Play"
+      aria-label="Get it on Google Play — FitMate for Android"
     >
       <Icons name="play-store" size={variant === 'compact' ? 20 : 24} class="store-badge__icon" />
       <span class="store-badge__copy">
@@ -75,40 +75,39 @@ const { appStoreUrl, googlePlayUrl } = SITE.stores;
   .store-badges {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.875rem;
+    gap: 0.75rem;
     align-items: center;
   }
 
   .store-badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.85rem;
-    padding: 0.72rem 1.35rem;
-    min-height: 3.4rem;
-    border-radius: 0.95rem;
-    background: linear-gradient(155deg, rgba(29, 35, 49, 0.9), rgba(14, 18, 26, 0.96));
-    border: 1px solid rgba(163, 192, 255, 0.22);
+    gap: 0.8rem;
+    padding: 0.65rem 1.25rem;
+    min-height: 52px;
+    border-radius: 0.9rem;
+    background: linear-gradient(155deg, #212126 0%, #18181B 100%);
+    border: 1px solid var(--border-strong);
     color: var(--text-primary);
     cursor: pointer;
     text-align: left;
     transition:
-      transform 0.35s var(--ease-editorial),
-      border-color 0.3s ease,
-      box-shadow 0.35s ease,
-      background 0.3s ease;
+      transform 0.3s var(--ease-editorial),
+      border-color 0.25s ease,
+      box-shadow 0.3s ease;
   }
 
   .store-badge:hover {
     transform: translateY(-2px);
     border-color: var(--accent-primary);
-    box-shadow: 0 14px 36px -12px rgba(163, 192, 255, 0.28);
+    box-shadow: 0 14px 32px -12px rgba(163, 192, 255, 0.32);
   }
 
   .store-badges--compact .store-badge {
-    min-height: 2.9rem;
-    padding: 0.55rem 1rem;
+    min-height: 46px;
+    padding: 0.5rem 1rem;
     gap: 0.65rem;
-    border-radius: 0.78rem;
+    border-radius: 0.8rem;
   }
 
   .store-badge__icon {
@@ -123,22 +122,22 @@ const { appStoreUrl, googlePlayUrl } = SITE.stores;
   }
 
   .store-badge__kicker {
-    font-size: 0.65rem;
+    font-size: 0.66rem;
     letter-spacing: 0.04em;
-    color: var(--text-secondary);
+    color: var(--text-muted);
     text-transform: uppercase;
   }
 
   .store-badge__name {
     font-family: var(--font-display);
-    font-size: 1.02rem;
+    font-size: 1rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--text-primary);
   }
 
   .store-badges--compact .store-badge__kicker {
-    font-size: 0.6rem;
+    font-size: 0.62rem;
   }
 
   .store-badges--compact .store-badge__name {

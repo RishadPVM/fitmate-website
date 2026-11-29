@@ -1,0 +1,67 @@
+---
+import { VALUE_STRIP_ITEMS } from '../config/site';
+---
+
+<section class="value-strip" aria-label="FitMate platform highlights">
+  <div class="container">
+    <ul class="value-strip__grid">
+      {VALUE_STRIP_ITEMS.map((item) => (
+        <li class="value-strip__item">
+          <span class="value-strip__label">{item.label}</span>
+          <strong class={`value-strip__value ${item.accent === 'lime' ? 'value-strip__value--lime' : ''}`}>
+            {item.value}
+          </strong>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .value-strip {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-divider);
+    border-bottom: 1px solid var(--border-divider);
+    padding-block: 1.35rem;
+  }
+
+  .value-strip__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  @media (min-width: 900px) {
+    .value-strip__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+  }
+
+  .value-strip__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.35rem 0.5rem;
+    border-left: 2px solid var(--border-divider);
+  }
+
+  .value-strip__label {
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .value-strip__value {
+    font-family: var(--font-display);
+    font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.08rem);
+    font-weight: 700;
+    color: var(--accent-primary);
+  }
+
+  .value-strip__value--lime {
+    color: var(--accent-lime);
+  }
+</style>

@@ -4,39 +4,45 @@ import Icons from './Icons.astro';
 
 export interface Props {
   isHome?: boolean;
+  canonicalPath?: string;
 }
 
-const { isHome = true } = Astro.props;
-const linkPrefix = isHome ? '' : '/';
+const { isHome = true, canonicalPath = '/' } = Astro.props;
+const downloadHref = isHome ? '#download' : '/#download';
 ---
 
 <header class="site-header" id="site-header">
   <div class="container site-header__inner">
     <a href={isHome ? '#hero' : '/'} class="brand-lockup" aria-label="FitMate Home">
       <Icons name="logo" size={34} />
-      <span class="brand-lockup__name">{SITE.brandName}</span>
+      <span class="brand-lockup__text">
+        Fit<span class="brand-lockup__accent">Mate</span>
+      </span>
     </a>
 
     <nav class="site-nav" aria-label="Primary navigation">
       <ul class="site-nav__list">
-        {SITE.navLinks.map((link) => (
-          <li>
-            <a
-              href={`${linkPrefix}${link.href}`}
-              class="site-nav__link"
-              data-nav-section={link.sectionId}
-            >
-              {link.label}
-              <span class="site-nav__indicator" aria-hidden="true"></span>
-            </a>
-          </li>
-        ))}
+        {SITE.navLinks.map((link) => {
+          const isCurrent = !link.href.includes('#') && canonicalPath === link.href;
+          return (
+            <li>
+              <a
+                href={isHome && link.href.startsWith('/#') ? link.href.slice(1) : link.href}
+                class={`site-nav__link ${isCurrent ? 'is-active' : ''}`}
+                aria-current={isCurrent ? 'page' : undefined}
+              >
+                {link.label}
+                <span class="site-nav__indicator" aria-hidden="true"></span>
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </nav>
 
     <div class="site-header__actions">
-      <a href={`${linkPrefix}#download`} class="btn btn--primary btn--compact site-header__cta">
-        Download App
+      <a href={downloadHref} class="btn btn--primary btn--compact site-header__cta">
+        Get the App
       </a>
       <button
         type="button"
@@ -57,9 +63,11 @@ const linkPrefix = isHome ? '' : '/';
   <div class="mobile-drawer__backdrop" data-close-drawer></div>
   <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
     <div class="mobile-drawer__top">
-      <a href={isHome ? '#hero' : '/'} class="brand-lockup" data-close-drawer>
-        <Icons name="logo" size={30} />
-        <span class="brand-lockup__name">{SITE.brandName}</span>
+      <a href="/" class="brand-lockup" data-close-drawer>
+        <Icons name="logo" size={32} />
+        <span class="brand-lockup__text">
+          Fit<span class="brand-lockup__accent">Mate</span>
+        </span>
       </a>
       <button
         type="button"
@@ -73,28 +81,36 @@ const linkPrefix = isHome ? '' : '/';
 
     <nav class="mobile-drawer__nav" aria-label="Mobile primary links">
       <ul>
-        {SITE.navLinks.map((link, index) => (
-          <li style={`--drawer-delay: ${index * 45}ms`}>
-            <a
-              href={`${linkPrefix}${link.href}`}
-              class="mobile-drawer__link"
-              data-nav-section={link.sectionId}
-              data-close-drawer
-            >
-              <span class="mobile-drawer__index">0{index + 1}</span>
-              <span>{link.label}</span>
-            </a>
-          </li>
-        ))}
+        <li>
+          <a href="/" class={`mobile-drawer__link ${canonicalPath === '/' ? 'is-active' : ''}`} data-close-drawer>
+            <span class="mobile-drawer__index">01</span>
+            <span>Home</span>
+          </a>
+        </li>
+        {SITE.navLinks.map((link, index) => {
+          const isCurrent = !link.href.includes('#') && canonicalPath === link.href;
+          return (
+            <li>
+              <a
+                href={isHome && link.href.startsWith('/#') ? link.href.slice(1) : link.href}
+                class={`mobile-drawer__link ${isCurrent ? 'is-active' : ''}`}
+                data-close-drawer
+              >
+                <span class="mobile-drawer__index">0{index + 2}</span>
+                <span>{link.label}</span>
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </nav>
 
     <div class="mobile-drawer__footer">
-      <a href={`${linkPrefix}#download`} class="btn btn--primary mobile-drawer__cta" data-close-drawer>
-        Download App
+      <a href={downloadHref} class="btn btn--primary mobile-drawer__cta" data-close-drawer>
+        Get the App Free
         <Icons name="arrow-right" size={16} />
       </a>
-      <p class="mobile-drawer__tagline">{SITE.tagline}</p>
+      <p class="mobile-drawer__tagline">Free for gym members · iOS &amp; Android</p>
     </div>
   </div>
 </div>
@@ -109,43 +125,47 @@ const linkPrefix = isHome ? '' : '/';
     height: var(--nav-height);
     display: flex;
     align-items: center;
-    background: linear-gradient(180deg, rgba(9, 11, 16, 0.72) 0%, rgba(9, 11, 16, 0) 100%);
+    background: linear-gradient(180deg, rgba(14, 14, 17, 0.84) 0%, rgba(14, 14, 17, 0) 100%);
     border-bottom: 1px solid transparent;
     transition:
-      background-color 0.4s var(--ease-editorial),
-      backdrop-filter 0.4s var(--ease-editorial),
-      border-color 0.4s ease,
-      box-shadow 0.4s ease;
+      background-color 0.35s var(--ease-editorial),
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
   }
 
   .site-header.is-scrolled {
-    background: rgba(9, 11, 16, 0.82);
+    background: rgba(14, 14, 17, 0.9);
     backdrop-filter: blur(18px) saturate(140%);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
-    border-bottom-color: rgba(163, 192, 255, 0.12);
-    box-shadow: 0 12px 40px -18px rgba(0, 0, 0, 0.8);
+    border-bottom-color: var(--border-divider);
+    box-shadow: 0 12px 38px -18px rgba(0, 0, 0, 0.85);
   }
 
   .site-header__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.25rem;
+    gap: 1rem;
   }
 
   .brand-lockup {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.7rem;
+    min-height: 44px;
     flex-shrink: 0;
   }
 
-  .brand-lockup__name {
+  .brand-lockup__text {
     font-family: var(--font-display);
-    font-size: 1.22rem;
-    font-weight: 700;
+    font-size: 1.28rem;
+    font-weight: 800;
     letter-spacing: -0.03em;
     color: var(--text-primary);
+  }
+
+  .brand-lockup__accent {
+    color: var(--accent-primary);
   }
 
   .site-nav {
@@ -161,11 +181,11 @@ const linkPrefix = isHome ? '' : '/';
   .site-nav__list {
     display: flex;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.3rem 0.45rem;
+    gap: 0.25rem;
+    padding: 0.28rem 0.45rem;
     border-radius: var(--radius-pill);
-    background: rgba(17, 21, 29, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(24, 24, 27, 0.75);
+    border: 1px solid var(--border-divider);
   }
 
   .site-nav__link {
@@ -173,42 +193,43 @@ const linkPrefix = isHome ? '' : '/';
     display: inline-flex;
     flex-direction: column;
     align-items: center;
-    padding: 0.45rem 0.65rem;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0.4rem 0.75rem;
     border-radius: var(--radius-pill);
-    font-size: 0.81rem;
+    font-size: 0.84rem;
     font-weight: 500;
     color: var(--text-secondary);
     white-space: nowrap;
-    transition: color 0.25s ease, background-color 0.25s ease;
+    transition: color 0.2s ease, background-color 0.2s ease;
   }
 
-  @media (min-width: 1200px) {
+  @media (min-width: 1180px) {
     .site-nav__link {
-      padding: 0.48rem 0.9rem;
-      font-size: 0.84rem;
+      padding: 0.42rem 0.92rem;
     }
   }
 
   .site-nav__link:hover {
     color: var(--text-primary);
-    background-color: rgba(255, 255, 255, 0.04);
+    background-color: rgba(255, 255, 255, 0.05);
   }
 
   .site-nav__link.is-active {
     color: var(--text-primary);
-    background-color: rgba(163, 192, 255, 0.11);
+    background-color: rgba(163, 192, 255, 0.14);
   }
 
   .site-nav__indicator {
     position: absolute;
-    bottom: 0.22rem;
+    bottom: 0.25rem;
     width: 1rem;
     height: 2px;
     border-radius: 99px;
     background: var(--accent-primary);
     transform: scaleX(0);
     opacity: 0;
-    transition: transform 0.3s var(--ease-editorial), opacity 0.25s ease;
+    transition: transform 0.25s var(--ease-editorial), opacity 0.2s ease;
   }
 
   .site-nav__link.is-active .site-nav__indicator {
@@ -236,29 +257,29 @@ const linkPrefix = isHome ? '' : '/';
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.65rem;
-    height: 2.65rem;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    background: rgba(23, 28, 39, 0.75);
-    border: 1px solid rgba(163, 192, 255, 0.16);
+    background: var(--bg-card);
+    border: 1px solid var(--border-divider);
     color: var(--text-primary);
     cursor: pointer;
-    transition: border-color 0.25s ease, background-color 0.25s ease;
+    transition: border-color 0.2s ease;
   }
 
   .mobile-menu-toggle:hover {
     border-color: var(--accent-primary);
   }
 
-  .mobile-menu-toggle__close {
+  :global(.mobile-menu-toggle__close) {
     display: none;
   }
 
-  .mobile-menu-toggle[aria-expanded='true'] .mobile-menu-toggle__open {
+  :global(.mobile-menu-toggle[aria-expanded='true'] .mobile-menu-toggle__open) {
     display: none;
   }
 
-  .mobile-menu-toggle[aria-expanded='true'] .mobile-menu-toggle__close {
+  :global(.mobile-menu-toggle[aria-expanded='true'] .mobile-menu-toggle__close) {
     display: block;
   }
 
@@ -285,10 +306,10 @@ const linkPrefix = isHome ? '' : '/';
   .mobile-drawer__backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(5, 7, 11, 0.76);
+    background: rgba(6, 6, 9, 0.78);
     backdrop-filter: blur(8px);
     opacity: 0;
-    transition: opacity 0.35s ease;
+    transition: opacity 0.3s ease;
   }
 
   .mobile-drawer.is-open .mobile-drawer__backdrop {
@@ -300,15 +321,15 @@ const linkPrefix = isHome ? '' : '/';
     top: 0;
     right: 0;
     bottom: 0;
-    width: min(100vw, 24rem);
-    padding: 1.5rem;
-    background: linear-gradient(180deg, #11151d 0%, #090b10 100%);
-    border-left: 1px solid rgba(163, 192, 255, 0.14);
+    width: min(100vw, 23rem);
+    padding: 1.35rem;
+    background: linear-gradient(180deg, #18181B 0%, #0E0E11 100%);
+    border-left: 1px solid var(--border-divider);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     transform: translateX(100%);
-    transition: transform 0.42s var(--ease-editorial);
+    transition: transform 0.35s var(--ease-editorial);
     overflow-y: auto;
   }
 
@@ -320,19 +341,19 @@ const linkPrefix = isHome ? '' : '/';
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-divider);
   }
 
   .mobile-drawer__close {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    background: rgba(23, 28, 39, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--bg-surface-light);
+    border: 1px solid var(--border-divider);
     color: var(--text-primary);
     cursor: pointer;
   }
@@ -341,26 +362,15 @@ const linkPrefix = isHome ? '' : '/';
     margin-block: 1.5rem auto;
   }
 
-  .mobile-drawer__nav li {
-    opacity: 0;
-    transform: translateX(18px);
-    transition: opacity 0.38s ease, transform 0.42s var(--ease-editorial);
-    transition-delay: var(--drawer-delay, 0ms);
-  }
-
-  .mobile-drawer.is-open .mobile-drawer__nav li {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
   .mobile-drawer__link {
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding: 0.95rem 0.75rem;
+    min-height: 48px;
+    padding: 0.75rem;
     border-radius: 0.85rem;
     font-family: var(--font-display);
-    font-size: 1.18rem;
+    font-size: 1.12rem;
     font-weight: 600;
     color: var(--text-secondary);
     transition: color 0.2s ease, background-color 0.2s ease;
@@ -369,11 +379,11 @@ const linkPrefix = isHome ? '' : '/';
   .mobile-drawer__link:hover,
   .mobile-drawer__link.is-active {
     color: var(--text-primary);
-    background: rgba(163, 192, 255, 0.09);
+    background: rgba(163, 192, 255, 0.12);
   }
 
   .mobile-drawer__index {
-    font-size: 0.75rem;
+    font-size: 0.76rem;
     font-weight: 700;
     color: var(--accent-primary);
     font-variant-numeric: tabular-nums;
@@ -382,9 +392,9 @@ const linkPrefix = isHome ? '' : '/';
   .mobile-drawer__footer {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    gap: 0.9rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-divider);
   }
 
   .mobile-drawer__cta {
@@ -393,7 +403,7 @@ const linkPrefix = isHome ? '' : '/';
 
   .mobile-drawer__tagline {
     text-align: center;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     color: var(--text-muted);
   }
 </style>

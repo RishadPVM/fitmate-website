@@ -1,16 +1,13 @@
 ---
-import { SITE } from '../config/site';
 import OptimizedImage from './OptimizedImage.astro';
 import StoreBadges from './StoreBadges.astro';
-
-const hasLiveStoreUrl = Boolean(SITE.stores.appStoreUrl || SITE.stores.googlePlayUrl);
 ---
 
 <section id="download" class="section download-section" aria-labelledby="download-heading">
   <div class="download-backdrop" aria-hidden="true">
     <OptimizedImage
       name="download-backdrop"
-      alt="Matte black Olympic weight plates and barbell sleeve resting on dark gym flooring"
+      alt="Olympic barbell sleeve and matte gym plates on dark studio flooring"
       width={1280}
       height={720}
       sizes="100vw"
@@ -22,11 +19,10 @@ const hasLiveStoreUrl = Boolean(SITE.stores.appStoreUrl || SITE.stores.googlePla
 
   <div class="container download-container">
     <div class="download-content" data-reveal>
-      <span class="eyebrow">07 · Mobile Companion</span>
-      <h2 id="download-heading" class="display-title">Your Next Chapter Starts Here.</h2>
+      <span class="eyebrow">iOS &amp; Android App</span>
+      <h2 id="download-heading" class="display-title">Get FitMate on Your Phone.</h2>
       <p class="lead">
-        Take the first step toward a more connected fitness experience. Download FitMate and start building consistency
-        today.
+        Whether you run the gym or show up to train, FitMate puts check-ins, plans, chat, and BMI insights in one place.
       </p>
 
       <div class="download-actions">
@@ -34,14 +30,8 @@ const hasLiveStoreUrl = Boolean(SITE.stores.appStoreUrl || SITE.stores.googlePla
       </div>
 
       <p class="download-meta">
-        Available for iPhone via the App Store and Android via Google Play · 100% Free for Gym Members
+        100% Free for Gym Members · Simple Monthly Plan for Gyms · iOS &amp; Android
       </p>
-
-      {hasLiveStoreUrl && (
-        <div class="download-qr" aria-label="QR code to download FitMate">
-          <span class="download-qr__label">Scan to Download</span>
-        </div>
-      )}
     </div>
   </div>
 </section>
@@ -51,8 +41,8 @@ const hasLiveStoreUrl = Boolean(SITE.stores.appStoreUrl || SITE.stores.googlePla
     position: relative;
     overflow: hidden;
     background-color: var(--bg-secondary);
-    border-top: 1px solid rgba(163, 192, 255, 0.12);
-    border-bottom: 1px solid rgba(163, 192, 255, 0.12);
+    border-top: 1px solid var(--border-divider);
+    border-bottom: 1px solid var(--border-divider);
   }
 
   .download-backdrop {
@@ -62,7 +52,7 @@ const hasLiveStoreUrl = Boolean(SITE.stores.appStoreUrl || SITE.stores.googlePla
     pointer-events: none;
   }
 
-  .download-backdrop__picture {
+  :global(.download-backdrop__picture) {
     width: 100%;
     height: 100%;
     display: block;
@@ -73,15 +63,15 @@ const hasLiveStoreUrl = Boolean(SITE.stores.appStoreUrl || SITE.stores.googlePla
     height: 100%;
     object-fit: cover;
     object-position: right center;
-    opacity: 0.78;
+    opacity: 0.76;
   }
 
   .download-backdrop__scrim {
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(90deg, #090b10 0%, rgba(9, 11, 16, 0.94) 48%, rgba(9, 11, 16, 0.52) 100%),
-      linear-gradient(180deg, rgba(9, 11, 16, 0.45) 0%, rgba(9, 11, 16, 0.72) 100%);
+      linear-gradient(90deg, #0E0E11 0%, rgba(14, 14, 17, 0.94) 48%, rgba(14, 14, 17, 0.56) 100%),
+      linear-gradient(180deg, rgba(14, 14, 17, 0.4) 0%, rgba(14, 14, 17, 0.72) 100%);
   }
 
   .download-container {
@@ -93,15 +83,15 @@ const hasLiveStoreUrl = Boolean(SITE.stores.appStoreUrl || SITE.stores.googlePla
     max-width: 40rem;
     display: flex;
     flex-direction: column;
-    gap: 1.4rem;
+    gap: 1.35rem;
   }
 
   .download-actions {
-    padding-top: 0.35rem;
+    padding-top: 0.25rem;
   }
 
   .download-meta {
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     color: var(--text-secondary);
   }
 </style>

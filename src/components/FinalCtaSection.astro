@@ -1,23 +1,35 @@
 ---
 import Icons from './Icons.astro';
 import StoreBadges from './StoreBadges.astro';
+
+export interface Props {
+  isHome?: boolean;
+}
+
+const { isHome = true } = Astro.props;
+const downloadHref = isHome ? '#download' : '/#download';
 ---
 
-<section id="final-cta" class="section section--alt final-cta" aria-labelledby="final-cta-heading">
+<section id="final-cta" class="section final-cta" aria-labelledby="final-cta-heading">
   <div class="container">
     <div class="final-cta__card" data-reveal>
       <div class="final-cta__glow" aria-hidden="true"></div>
       <div class="final-cta__inner">
-        <span class="eyebrow">A Smarter Way to Stay Fit</span>
-        <h2 id="final-cta-heading" class="final-cta__title">Make Your Fitness Journey Count.</h2>
+        <span class="eyebrow">Ready When You Are</span>
+        <h2 id="final-cta-heading" class="final-cta__title">
+          Simple Operations for Gyms. Free Everyday Companion for Members.
+        </h2>
         <p class="lead final-cta__desc">
-          Better habits. Better consistency. A better connection with your gym.
+          Start tracking attendance, managing memberships, chatting as one club, and checking BMI in FitMate today.
         </p>
 
         <div class="final-cta__actions">
-          <a href="#download" class="btn btn--primary magnetic-btn" data-magnetic>
-            Get Started With FitMate
+          <a href={downloadHref} class="btn btn--primary" data-magnetic>
+            Get the App
             <Icons name="arrow-right" size={17} />
+          </a>
+          <a href="/for-gyms/" class="btn btn--secondary">
+            For Gym Owners
           </a>
         </div>
 
@@ -34,9 +46,9 @@ import StoreBadges from './StoreBadges.astro';
     position: relative;
     overflow: hidden;
     border-radius: var(--radius-xl);
-    padding: clamp(2.75rem, 6vw, 5rem) clamp(1.5rem, 4vw, 3rem);
-    background: linear-gradient(145deg, #1b2232 0%, #0d1119 65%, #090b10 100%);
-    border: 1px solid rgba(163, 192, 255, 0.24);
+    padding: clamp(2.5rem, 6vw, 4.75rem) clamp(1.4rem, 4vw, 3rem);
+    background: linear-gradient(145deg, #212126 0%, #141418 65%, #0E0E11 100%);
+    border: 1px solid var(--border-strong);
     box-shadow: var(--shadow-card);
   }
 
@@ -45,11 +57,11 @@ import StoreBadges from './StoreBadges.astro';
     left: 50%;
     top: -40%;
     transform: translateX(-50%);
-    width: 38rem;
-    height: 24rem;
+    width: 36rem;
+    height: 22rem;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(163, 192, 255, 0.22), transparent 68%);
-    filter: blur(50px);
+    background: radial-gradient(circle, rgba(163, 192, 255, 0.2), transparent 68%);
+    filter: blur(55px);
     pointer-events: none;
   }
 
@@ -60,22 +72,26 @@ import StoreBadges from './StoreBadges.astro';
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 1.35rem;
-    max-width: 40rem;
+    gap: 1.25rem;
+    max-width: 44rem;
     margin-inline: auto;
   }
 
   .final-cta__title {
-    font-size: clamp(2rem, 1.55rem + 2.4vw, 3.4rem);
+    font-size: clamp(1.9rem, 1.5rem + 2.1vw, 3.1rem);
     font-weight: 800;
     letter-spacing: -0.035em;
   }
 
   .final-cta__desc {
-    max-width: 32rem;
+    max-width: 34rem;
   }
 
   .final-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
     padding-top: 0.25rem;
   }
 

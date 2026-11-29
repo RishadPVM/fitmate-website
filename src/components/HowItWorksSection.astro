@@ -1,0 +1,172 @@
+---
+import { HOW_IT_WORKS } from '../config/site';
+---
+
+<section id="how-it-works" class="section section--alt how-section" aria-labelledby="how-heading">
+  <div class="container">
+    <div class="how-top" data-reveal>
+      <div class="section-header">
+        <span class="eyebrow">How It Works</span>
+        <h2 id="how-heading" class="display-title">Up and Running in Minutes.</h2>
+        <p class="lead">
+          Choose your view to see how gym owners and members connect on FitMate from day one.
+        </p>
+      </div>
+
+      <div class="how-switcher" role="tablist" aria-label="Choose workflow for Gym Owners or Gym Members">
+        <button
+          type="button"
+          role="tab"
+          id="how-tab-gyms"
+          aria-selected="true"
+          aria-controls="how-panel-gyms"
+          class="how-tab is-active"
+          data-how-tab="gyms"
+        >
+          For Gym Owners
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="how-tab-members"
+          aria-selected="false"
+          aria-controls="how-panel-members"
+          class="how-tab"
+          data-how-tab="members"
+        >
+          For Members
+        </button>
+      </div>
+    </div>
+
+    <div id="how-panel-gyms" role="tabpanel" aria-labelledby="how-tab-gyms" class="how-panel is-active" data-how-panel="gyms">
+      <ol class="steps-grid">
+        {HOW_IT_WORKS.gyms.map((item, idx) => (
+          <li class="surface-card step-card" data-reveal style={`--reveal-delay: ${idx * 75}ms`}>
+            <span class="step-card__num tabular-nums">{item.step}</span>
+            <h3 class="step-card__title">{item.title}</h3>
+            <p class="step-card__desc">{item.description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div id="how-panel-members" role="tabpanel" aria-labelledby="how-tab-members" class="how-panel" data-how-panel="members" hidden>
+      <ol class="steps-grid">
+        {HOW_IT_WORKS.members.map((item) => (
+          <li class="surface-card step-card">
+            <span class="step-card__num step-card__num--lime tabular-nums">{item.step}</span>
+            <h3 class="step-card__title">{item.title}</h3>
+            <p class="step-card__desc">{item.description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .how-top {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: clamp(2.25rem, 4vw, 3rem);
+  }
+
+  @media (min-width: 960px) {
+    .how-top {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+  }
+
+  .how-switcher {
+    display: inline-flex;
+    padding: 0.35rem;
+    border-radius: var(--radius-pill);
+    background: var(--bg-card);
+    border: 1px solid var(--border-divider);
+    align-self: flex-start;
+  }
+
+  .how-tab {
+    min-height: 44px;
+    padding: 0.55rem 1.25rem;
+    border-radius: var(--radius-pill);
+    border: none;
+    background: transparent;
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .how-tab.is-active {
+    background: var(--accent-primary);
+    color: #0E0E11;
+  }
+
+  .how-panel[hidden] {
+    display: none;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  @media (min-width: 640px) {
+    .steps-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .steps-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .step-card {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .step-card__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    background: rgba(163, 192, 255, 0.14);
+    border: 1px solid rgba(163, 192, 255, 0.3);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--accent-primary);
+  }
+
+  .step-card__num--lime {
+    background: rgba(57, 255, 20, 0.12);
+    border-color: rgba(57, 255, 20, 0.35);
+    color: var(--accent-lime);
+  }
+
+  .step-card__title {
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .step-card__desc {
+    font-size: 0.92rem;
+    line-height: 1.58;
+  }
+</style>

@@ -7,23 +7,23 @@ import Icons from './Icons.astro';
   <div class="store-modal__card">
     <div class="store-modal__top">
       <div class="store-modal__brand">
-        <Icons name="logo" size={28} />
-        <span class="store-modal__badge" id="store-modal-platform">Official App Store Channel</span>
+        <Icons name="logo" size={30} />
+        <span class="store-modal__badge" id="store-modal-platform">Official Store Release</span>
       </div>
       <button type="button" class="store-modal__close" data-close-store-modal aria-label="Close modal">
         <Icons name="close" size={18} />
       </button>
     </div>
 
-    <h3 id="store-modal-title" class="store-modal__title">FitMate Official Store Link</h3>
+    <h3 id="store-modal-title" class="store-modal__title">FitMate on iOS &amp; Android</h3>
     <p class="store-modal__body" id="store-modal-body">
-      Direct Apple App Store and Google Play URLs are linked here as soon as the official store listing URLs are published. FitMate is always 100% free for gym members to download and use.
+      Direct Apple App Store and Google Play download links go live here as soon as the public store listings are published. FitMate is always free for gym members.
     </p>
 
     <div class="store-modal__info">
-      <Icons name="info" size={17} />
+      <Icons name="info" size={18} />
       <p>
-        Already training at a participating club? Ask your gym front desk for your facility onboarding details so you can connect seamlessly once you install FitMate.
+        Gym owners can onboard their club inside the app and print an instant QR join poster for their front desk.
       </p>
     </div>
 
@@ -53,7 +53,7 @@ import Icons from './Icons.astro';
   .store-modal__backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(5, 7, 11, 0.78);
+    background: rgba(6, 6, 9, 0.82);
     backdrop-filter: blur(8px);
   }
 
@@ -63,9 +63,9 @@ import Icons from './Icons.astro';
     width: min(100%, 28rem);
     padding: 1.65rem;
     border-radius: var(--radius-lg);
-    background: linear-gradient(155deg, #1b2232, #0d1119);
-    border: 1px solid rgba(163, 192, 255, 0.28);
-    box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.88);
+    background: linear-gradient(155deg, #212126 0%, #18181B 100%);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.9);
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -85,7 +85,7 @@ import Icons from './Icons.astro';
   }
 
   .store-modal__badge {
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -96,11 +96,11 @@ import Icons from './Icons.astro';
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.15rem;
-    height: 2.15rem;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--bg-surface-light);
+    border: 1px solid var(--border-divider);
     color: var(--text-primary);
     cursor: pointer;
   }
@@ -111,7 +111,7 @@ import Icons from './Icons.astro';
   }
 
   .store-modal__body {
-    font-size: 0.94rem;
+    font-size: 0.95rem;
     line-height: 1.6;
   }
 
@@ -121,9 +121,9 @@ import Icons from './Icons.astro';
     gap: 0.65rem;
     padding: 0.9rem;
     border-radius: 0.85rem;
-    background: rgba(9, 11, 16, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    font-size: 0.82rem;
+    background: rgba(14, 14, 17, 0.65);
+    border: 1px solid var(--border-divider);
+    font-size: 0.84rem;
     line-height: 1.5;
     color: var(--text-secondary);
   }

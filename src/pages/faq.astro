@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqSection from '../components/FaqSection.astro';
+import FinalCtaSection from '../components/FinalCtaSection.astro';
+import { FAQS } from '../config/site';
+
+const faqPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="FitMate FAQ — App Features, Gym Pricing & BMI Answers"
+  description="Answers to common questions about the FitMate gym management app, free member access, QR attendance, gym group and 1-to-1 chat, and the BMI calculator."
+  canonicalPath="/faq/"
+  isHome={false}
+  breadcrumbLabel="FAQ"
+  extraSchemas={[faqPageSchema]}
+>
+  <section class="faq-page-hero" aria-labelledby="faq-page-heading">
+    <div class="container container--narrow">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">FAQ</span>
+      </nav>
+
+      <div class="faq-page-hero__inner">
+        <span class="status-pill status-pill--blue">Help &amp; Clarity</span>
+        <h1 id="faq-page-heading" class="display-title">Frequently Asked Questions</h1>
+        <p class="lead">
+          Everything you need to know about how FitMate works for gym owners and members on iOS and Android.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection isStandalone={true} />
+  <FinalCtaSection isHome={false} />
+</BaseLayout>
+
+<style>
+  .faq-page-hero {
+    padding-top: calc(var(--nav-height) + 2.5rem);
+    padding-bottom: 1rem;
+  }
+
+  .faq-page-hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.1rem;
+  }
+</style>

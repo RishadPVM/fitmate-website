@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icons from '../components/Icons.astro';
+import StoreBadges from '../components/StoreBadges.astro';
+import { HOW_IT_WORKS, MEMBER_BENEFITS } from '../config/site';
+import DownloadSection from '../components/DownloadSection.astro';
+---
+
+<BaseLayout
+  title="Free Gym Member App for Check-Ins, Chat & BMI | FitMate"
+  description="100% free for gym members on iPhone and Android. Scan QR to check in, track workout streaks, check your membership status, join gym chat, and calculate BMI."
+  canonicalPath="/for-members/"
+  isHome={false}
+  breadcrumbLabel="For Gym Members"
+>
+  <section class="page-hero" aria-labelledby="for-members-heading">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">For Gym Members</span>
+      </nav>
+
+      <div class="page-hero__inner">
+        <span class="status-pill status-pill--lime">100% Free Forever for Members</span>
+        <h1 id="for-members-heading" class="display-title">
+          Your Free Gym Companion for Streaks, Community &amp; Clarity.
+        </h1>
+        <p class="lead">
+          Never pay a subscription fee just to check into your gym or see when your plan renews. FitMate keeps your
+          attendance, club chat, membership status, and BMI insight in one clean mobile app.
+        </p>
+
+        <div class="page-hero__badges">
+          <StoreBadges variant="prominent" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="member-benefits-heading">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">Built for Consistency</span>
+        <h2 id="member-benefits-heading" class="display-title">Everything You Need Between Sessions.</h2>
+      </div>
+
+      <div class="subpage-grid">
+        {MEMBER_BENEFITS.map((item, idx) => (
+          <article class="surface-card subpage-card" data-reveal style={`--reveal-delay: ${(idx % 3) * 65}ms`}>
+            <span class="subpage-card__icon subpage-card__icon--lime" aria-hidden="true">
+              <Icons name={item.icon} size={20} />
+            </span>
+            <h3 class="subpage-card__title">{item.title}</h3>
+            <p class="subpage-card__desc">{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="member-steps-heading">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">Getting Started</span>
+        <h2 id="member-steps-heading" class="display-title">4 Simple Steps From Download to Check-In.</h2>
+      </div>
+
+      <ol class="steps-grid">
+        {HOW_IT_WORKS.members.map((item, idx) => (
+          <li class="surface-card step-card" data-reveal style={`--reveal-delay: ${idx * 70}ms`}>
+            <span class="step-card__num tabular-nums">{item.step}</span>
+            <h3 class="step-card__title">{item.title}</h3>
+            <p class="step-card__desc">{item.description}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div class="member-bmi-callout surface-card" data-reveal>
+        <div>
+          <h3>Try the FitMate BMI Calculator Online</h3>
+          <p>Check your Body Mass Index and healthy reference weight range before downloading the app.</p>
+        </div>
+        <a href="/bmi-calculator/" class="btn btn--primary">
+          Open BMI Calculator
+          <Icons name="arrow-right" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <DownloadSection />
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding-top: calc(var(--nav-height) + 2.5rem);
+    padding-bottom: clamp(3.5rem, 6vw, 5rem);
+  }
+
+  .page-hero__inner {
+    max-width: 46rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .page-hero__badges {
+    padding-top: 0.4rem;
+  }
+
+  .subpage-grid {
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  @media (min-width: 640px) {
+    .subpage-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .subpage-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .subpage-card {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .subpage-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.8rem;
+  }
+
+  .subpage-card__icon--lime {
+    background: rgba(57, 255, 20, 0.12);
+    color: var(--accent-lime);
+  }
+
+  .subpage-card__title {
+    font-size: 1.1rem;
+  }
+
+  .subpage-card__desc {
+    font-size: 0.92rem;
+    line-height: 1.58;
+  }
+
+  .steps-grid {
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  @media (min-width: 640px) {
+    .steps-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .steps-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .step-card {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .step-card__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 0.7rem;
+    background: rgba(57, 255, 20, 0.12);
+    color: var(--accent-lime);
+    font-family: var(--font-display);
+    font-weight: 800;
+  }
+
+  .step-card__title {
+    font-size: 1.1rem;
+  }
+
+  .step-card__desc {
+    font-size: 0.92rem;
+    line-height: 1.58;
+  }
+
+  .member-bmi-callout {
+    margin-top: 2.5rem;
+    padding: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .member-bmi-callout h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .member-bmi-callout p {
+    font-size: 0.94rem;
+  }
+</style>

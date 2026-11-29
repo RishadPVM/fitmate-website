@@ -1,0 +1,176 @@
+---
+import { CORE_FEATURES } from '../config/site';
+import Icons from './Icons.astro';
+---
+
+<section id="features" class="section features-section" aria-labelledby="features-heading">
+  <div class="ambient-glow features__glow" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="section-header section-header--center" data-reveal>
+      <span class="eyebrow">Core MVP Features</span>
+      <h2 id="features-heading" class="display-title">
+        Built for Daily Gym Flow. Zero Bloat.
+      </h2>
+      <p class="lead">
+        Every feature in FitMate solves a real everyday problem on the gym floor—check-ins, memberships, club chat, and body awareness.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      {CORE_FEATURES.map((feat, idx) => (
+        <article
+          id={`feature-${feat.id}`}
+          class="surface-card feature-card"
+          data-reveal
+          style={`--reveal-delay: ${(idx % 2) * 80}ms`}
+        >
+          <div class="feature-card__head">
+            <span class="feature-card__eyebrow">{feat.eyebrow}</span>
+            <span class="feature-card__icon" aria-hidden="true">
+              <Icons name={feat.icon} size={22} />
+            </span>
+          </div>
+
+          <h3 class="feature-card__title">{feat.title}</h3>
+          <p class="feature-card__summary">{feat.summary}</p>
+
+          <div class="feature-card__why">
+            <p>{feat.whyItMatters}</p>
+          </div>
+
+          <ul class="feature-card__list">
+            {feat.highlights.map((point) => (
+              <li class="feature-card__list-item">
+                <span class="feature-card__check" aria-hidden="true">
+                  <Icons name="check" size={14} />
+                </span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .features-section {
+    overflow: hidden;
+  }
+
+  .features__glow {
+    top: -6rem;
+    right: -10rem;
+    width: 34rem;
+    height: 34rem;
+    background: radial-gradient(circle, rgba(163, 192, 255, 0.14), transparent 70%);
+  }
+
+  .features-grid {
+    margin-top: clamp(2.5rem, 4.5vw, 3.5rem);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+
+  @media (min-width: 768px) {
+    .features-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .feature-card {
+    padding: clamp(1.5rem, 3vw, 2.15rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .feature-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .feature-card__eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-primary);
+  }
+
+  .feature-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.85rem;
+    background: rgba(163, 192, 255, 0.12);
+    border: 1px solid rgba(163, 192, 255, 0.24);
+    color: var(--accent-primary);
+    flex-shrink: 0;
+  }
+
+  .feature-card__title {
+    font-size: clamp(1.22rem, 1.1rem + 0.4vw, 1.48rem);
+    font-weight: 700;
+    line-height: 1.22;
+  }
+
+  .feature-card__summary {
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+
+  .feature-card__why {
+    padding: 0.85rem 1rem;
+    border-radius: 0.85rem;
+    background: rgba(14, 14, 17, 0.65);
+    border-left: 3px solid var(--accent-primary);
+  }
+
+  .feature-card__why p {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--text-primary);
+  }
+
+  .feature-card__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: auto;
+    padding-top: 0.35rem;
+  }
+
+  .feature-card__list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .feature-card__check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    background: rgba(57, 255, 20, 0.14);
+    color: var(--accent-lime);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+</style>

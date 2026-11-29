@@ -1,0 +1,191 @@
+---
+import { PRICING_MODEL } from '../config/site';
+import Icons from './Icons.astro';
+---
+
+<section id="pricing" class="section pricing-section" aria-labelledby="pricing-heading">
+  <div class="container">
+    <div class="section-header section-header--center" data-reveal>
+      <span class="eyebrow">{PRICING_MODEL.eyebrow}</span>
+      <h2 id="pricing-heading" class="display-title">{PRICING_MODEL.headline}</h2>
+      <p class="lead">{PRICING_MODEL.subheadline}</p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Free for Members Card -->
+      <article class="surface-card pricing-card pricing-card--member" data-reveal>
+        <div class="pricing-card__head">
+          <span class="status-pill status-pill--lime">{PRICING_MODEL.memberCard.badge}</span>
+          <h3 class="pricing-card__title">{PRICING_MODEL.memberCard.title}</h3>
+          <p class="pricing-card__sub">{PRICING_MODEL.memberCard.subtitle}</p>
+        </div>
+
+        <ul class="pricing-list">
+          {PRICING_MODEL.memberCard.points.map((point) => (
+            <li class="pricing-list__item">
+              <span class="pricing-list__check pricing-list__check--lime" aria-hidden="true">
+                <Icons name="check" size={14} />
+              </span>
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="pricing-card__footer">
+          <a href="#download" class="btn btn--lime pricing-card__btn">
+            {PRICING_MODEL.memberCard.ctaLabel}
+            <Icons name="arrow-right" size={16} />
+          </a>
+        </div>
+      </article>
+
+      <!-- Simple Monthly Plan for Gyms Card + Planned Subscribe Slot -->
+      <article class="surface-card pricing-card pricing-card--gym" data-reveal style="--reveal-delay: 80ms">
+        <div class="pricing-card__head">
+          <span class="status-pill status-pill--blue">{PRICING_MODEL.gymCard.badge}</span>
+          <h3 class="pricing-card__title">{PRICING_MODEL.gymCard.title}</h3>
+          <p class="pricing-card__sub">{PRICING_MODEL.gymCard.subtitle}</p>
+        </div>
+
+        <ul class="pricing-list">
+          {PRICING_MODEL.gymCard.points.map((point) => (
+            <li class="pricing-list__item">
+              <span class="pricing-list__check" aria-hidden="true">
+                <Icons name="check" size={14} />
+              </span>
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+
+        <!-- Clearly marked future subscription checkout slot (Out of Scope for current MVP web build) -->
+        <div class="subscribe-placeholder" id="gym-subscribe-slot" aria-label="Planned online gym subscription action">
+          <div class="subscribe-placeholder__head">
+            <Icons name="lock" size={16} />
+            <strong>{PRICING_MODEL.gymCard.ctaPlaceholderTitle}</strong>
+          </div>
+          <p class="subscribe-placeholder__note">{PRICING_MODEL.gymCard.ctaPlaceholderNote}</p>
+          <button type="button" class="btn btn--secondary pricing-card__btn" data-store-modal-trigger="gym-subscribe">
+            {PRICING_MODEL.gymCard.ctaLabel}
+          </button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pricing-grid {
+    margin-top: clamp(2.5rem, 4.5vw, 3.5rem);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  @media (min-width: 900px) {
+    .pricing-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .pricing-card {
+    padding: clamp(1.6rem, 3.5vw, 2.4rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .pricing-card--member {
+    border-color: rgba(57, 255, 20, 0.25);
+  }
+
+  .pricing-card--gym {
+    border-color: rgba(163, 192, 255, 0.3);
+    background: linear-gradient(160deg, rgba(163, 192, 255, 0.08), #18181B 62%);
+  }
+
+  .pricing-card__head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .pricing-card__title {
+    font-size: clamp(1.55rem, 1.35rem + 0.8vw, 2.05rem);
+    font-weight: 800;
+  }
+
+  .pricing-card__sub {
+    font-size: 0.96rem;
+    line-height: 1.55;
+  }
+
+  .pricing-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.78rem;
+    padding-block: 0.5rem;
+  }
+
+  .pricing-list__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.94rem;
+    color: var(--text-primary);
+  }
+
+  .pricing-list__check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    border-radius: 50%;
+    background: rgba(163, 192, 255, 0.16);
+    color: var(--accent-primary);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .pricing-list__check--lime {
+    background: rgba(57, 255, 20, 0.14);
+    color: var(--accent-lime);
+  }
+
+  .pricing-card__footer {
+    margin-top: auto;
+  }
+
+  .pricing-card__btn {
+    width: 100%;
+  }
+
+  .subscribe-placeholder {
+    margin-top: auto;
+    padding: 1.1rem;
+    border-radius: 1rem;
+    background: rgba(14, 14, 17, 0.72);
+    border: 1px dashed rgba(163, 192, 255, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .subscribe-placeholder__head {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    color: var(--accent-primary);
+  }
+
+  .subscribe-placeholder__note {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+</style>

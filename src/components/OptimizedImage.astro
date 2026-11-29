@@ -21,8 +21,14 @@ const {
   imgClass = '',
 } = Astro.props;
 
-const avifSrcSet = `/images/${name}-640.avif 640w, /images/${name}-1280.avif 1280w`;
-const webpSrcSet = `/images/${name}-640.webp 640w, /images/${name}-1280.webp 1280w`;
+const avifSrcSet =
+  name === 'hero-training'
+    ? `/images/${name}-640.avif 640w, /images/${name}-800.avif 800w, /images/${name}-1280.avif 1280w`
+    : `/images/${name}-640.avif 640w, /images/${name}-1280.avif 1280w`;
+const webpSrcSet =
+  name === 'hero-training'
+    ? `/images/${name}-640.webp 640w, /images/${name}-800.webp 800w, /images/${name}-1280.webp 1280w`
+    : `/images/${name}-640.webp 640w, /images/${name}-1280.webp 1280w`;
 const fallbackSrc = `/images/${name}-1280.webp`;
 ---
 
@@ -35,7 +41,7 @@ const fallbackSrc = `/images/${name}-1280.webp`;
     width={width}
     height={height}
     loading={eager ? 'eager' : 'lazy'}
-    decoding={eager ? 'sync' : 'async'}
+    decoding="async"
     fetchpriority={eager ? 'high' : undefined}
     class={imgClass}
   />

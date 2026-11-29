@@ -1,21 +1,50 @@
 ---
 import { FAQS } from '../config/site';
 import Icons from './Icons.astro';
+
+export interface Props {
+  isStandalone?: boolean;
+}
+
+const { isStandalone = false } = Astro.props;
+const visibleFaqs = isStandalone ? FAQS : FAQS.slice(0, 8);
 ---
 
-<section id="faq" class="section faq-section" aria-labelledby="faq-heading">
+<section id="faq" class={`section ${isStandalone ? '' : 'section--alt'} faq-section`} aria-labelledby="faq-heading">
   <div class="container container--narrow">
-    <div class="section-header section-header--center" data-reveal>
-      <span class="eyebrow">09 · Questions &amp; Clarity</span>
-      <h2 id="faq-heading" class="display-title">Frequently Asked Questions</h2>
-      <p class="lead">
-        Clear answers about how FitMate works for gym members and fitness clubs.
-      </p>
-    </div>
+    {!isStandalone && (
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">Questions &amp; Answers</span>
+        <h2 id="faq-heading" class="display-title">Frequently Asked Questions</h2>
+        <p class="lead">
+          Clear answers about FitMate features, free member access, QR attendance, chat, and BMI screening.
+        </p>
+      </div>
+    )}
+
+    {isStandalone && (
+      <div class="faq-filters" role="group" aria-label="Filter FAQ by topic">
+        {['All', 'General', 'Gym Owners', 'Members', 'BMI & Privacy'].map((cat, idx) => (
+          <button
+            type="button"
+            class={`faq-filter-btn ${idx === 0 ? 'is-active' : ''}`}
+            data-faq-filter={cat}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+    )}
 
     <div class="faq-list" data-faq-accordion>
-      {FAQS.map((item, idx) => (
-        <article class={`surface-card faq-item ${idx === 0 ? 'is-open' : ''}`} data-reveal style={`--reveal-delay: ${(idx % 5) * 45}ms`}>
+      {visibleFaqs.map((item, idx) => (
+        <article
+          class={`surface-card faq-item ${idx === 0 ? 'is-open' : ''}`}
+          data-faq-category={item.category}
+          data-reveal
+          style={`--reveal-delay: ${(idx % 4) * 45}ms`}
+        >
           <h3 class="faq-item__heading">
             <button
               type="button"
@@ -33,12 +62,7 @@ import Icons from './Icons.astro';
             </button>
           </h3>
 
-          <div
-            id={`faq-panel-${idx}`}
-            role="region"
-            aria-labelledby={`faq-btn-${idx}`}
-            class="faq-panel"
-          >
+          <div id={`faq-panel-${idx}`} role="region" aria-labelledby={`faq-btn-${idx}`} class="faq-panel">
             <div class="faq-panel__inner">
               <p class="faq-panel__answer">{item.answer}</p>
             </div>
@@ -46,25 +70,63 @@ import Icons from './Icons.astro';
         </article>
       ))}
     </div>
+
+    {!isStandalone && (
+      <div class="faq-more" data-reveal>
+        <a href="/faq/" class="btn btn--secondary btn--compact">
+          View All FAQs
+          <Icons name="arrow-right" size={15} />
+        </a>
+      </div>
+    )}
   </div>
 </section>
 
 <style>
+  .faq-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .faq-filter-btn {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-pill);
+    background: var(--bg-card);
+    border: 1px solid var(--border-divider);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .faq-filter-btn.is-active {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: #0E0E11;
+  }
+
   .faq-list {
-    margin-top: clamp(2.25rem, 4.5vw, 3.5rem);
+    margin-top: clamp(2rem, 4vw, 3rem);
     display: flex;
     flex-direction: column;
     gap: 0.85rem;
   }
 
   .faq-item {
-    border-radius: 1.1rem;
+    border-radius: 1rem;
     overflow: hidden;
   }
 
+  .faq-item[hidden] {
+    display: none;
+  }
+
   .faq-item.is-open {
-    border-color: rgba(163, 192, 255, 0.32);
-    background: linear-gradient(155deg, rgba(29, 36, 51, 0.88), rgba(17, 21, 29, 0.96));
+    border-color: var(--accent-primary);
   }
 
   .faq-item__heading {
@@ -75,10 +137,11 @@ import Icons from './Icons.astro';
 
   .faq-trigger {
     width: 100%;
+    min-height: 60px;
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding: 1.2rem 1.35rem;
+    padding: 1.15rem 1.35rem;
     background: transparent;
     border: none;
     text-align: left;
@@ -88,7 +151,7 @@ import Icons from './Icons.astro';
 
   .faq-trigger__index {
     font-family: var(--font-display);
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-weight: 700;
     color: var(--accent-primary);
     flex-shrink: 0;
@@ -97,9 +160,8 @@ import Icons from './Icons.astro';
   .faq-trigger__question {
     flex: 1;
     font-family: var(--font-display);
-    font-size: clamp(0.98rem, 0.94rem + 0.25vw, 1.1rem);
+    font-size: clamp(0.98rem, 0.94rem + 0.2vw, 1.08rem);
     font-weight: 600;
-    letter-spacing: -0.015em;
     line-height: 1.35;
   }
 
@@ -110,21 +172,20 @@ import Icons from './Icons.astro';
     width: 2rem;
     height: 2rem;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--bg-surface-light);
     color: var(--accent-primary);
     flex-shrink: 0;
-    transition: transform 0.35s var(--ease-editorial), background-color 0.25s ease;
+    transition: transform 0.3s var(--ease-editorial);
   }
 
   .faq-item.is-open .faq-trigger__icon {
     transform: rotate(180deg);
-    background: rgba(163, 192, 255, 0.16);
   }
 
   .faq-panel {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows 0.4s var(--ease-editorial);
+    transition: grid-template-rows 0.35s var(--ease-editorial);
   }
 
   .faq-item.is-open .faq-panel {
@@ -136,10 +197,15 @@ import Icons from './Icons.astro';
   }
 
   .faq-panel__answer {
-    padding: 0 1.35rem 1.35rem 3.35rem;
+    padding: 0 1.35rem 1.3rem 3.25rem;
     font-size: 0.95rem;
     line-height: 1.65;
-    color: var(--text-secondary);
+  }
+
+  .faq-more {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
   }
 
   @media (max-width: 480px) {
