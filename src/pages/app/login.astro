@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icons from '../../components/Icons.astro';
+import StoreBadges from '../../components/StoreBadges.astro';
+---
+
+<BaseLayout
+  title="Open FitMate App Login | FitMate"
+  description="Open the FitMate mobile app to log in as a Gym Owner and access your verified Gym OS dashboard."
+  canonicalPath="/app/login/"
+  isHome={false}
+  noIndex={true}
+>
+  <section class="app-login-section" aria-labelledby="app-login-heading">
+    <div class="container container--narrow">
+      <div class="surface-card app-login-card">
+        <span class="status-pill status-pill--blue">FitMate Mobile App</span>
+        <h1 id="app-login-heading" class="display-title">Open FitMate to Sign In</h1>
+        <p class="lead">
+          Tap the button below on your iPhone or Android device to open the FitMate Gym Owner login screen directly.
+        </p>
+
+        <div class="app-login-actions">
+          <a id="deep-link-launch-btn" href="fitmate://login?role=gymOwner" class="btn btn--lime">
+            <Icons name="arrow-right" size={16} />
+            Open FitMate App Login
+          </a>
+          <a href="/subscription/" class="btn btn--secondary">Back to Billing Portal</a>
+        </div>
+
+        <div class="app-login-fallback">
+          <h2>App Not Installed?</h2>
+          <p>
+            Download FitMate on iOS or Android, tap <strong>Continue as Gym Admin</strong>, and sign in with your registered Gym email and password.
+          </p>
+          <StoreBadges variant="compact" />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .app-login-section {
+    padding-top: clamp(6.5rem, 11vw, 8.5rem);
+    padding-bottom: clamp(4rem, 8vw, 6rem);
+  }
+
+  .app-login-card {
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+  }
+
+  .app-login-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .app-login-fallback {
+    width: 100%;
+    margin-top: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-divider);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .app-login-fallback h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .app-login-fallback p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+</style>

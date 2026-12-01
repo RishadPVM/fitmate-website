@@ -1,0 +1,548 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icons from '../../components/Icons.astro';
+---
+
+<BaseLayout
+  title="Subscription Checkout | FitMate"
+  description="Complete your FitMate Gym Owner subscription checkout securely using Razorpay."
+  canonicalPath="/subscription/checkout/"
+  isHome={false}
+  noIndex={true}
+  minimalChrome={true}
+>
+  <section id="checkout-root" class="co-shell" aria-labelledby="gym-name-val">
+    <article id="checkout-card" class="surface-card co-card">
+      <header id="co-header" class="co-header">
+        <span class="co-eyebrow">FitMate · Gym Subscription</span>
+        <h1 id="gym-name-val" class="co-gym-name">FitMate Gym</h1>
+        <p id="gym-meta-val" class="co-gym-meta">Loading gym details...</p>
+        <p id="gym-location-val" class="co-gym-meta" hidden></p>
+        <p id="gym-contact-val" class="co-gym-contact" hidden></p>
+      </header>
+
+      <div id="co-status-strip" class="co-status-strip" hidden>
+        <div class="co-status-item">
+          <span class="co-status-label">Subscription</span>
+          <strong id="sub-status-val" class="co-status-pill is-neutral">—</strong>
+        </div>
+        <div class="co-status-item">
+          <span class="co-status-label">Payment</span>
+          <strong id="pay-status-val" class="co-status-pill is-neutral">—</strong>
+        </div>
+      </div>
+
+      <div id="co-state-banner" class="co-state-banner is-info" role="status" aria-live="polite" hidden>
+        <span id="co-spinner" class="co-spinner" aria-hidden="true" hidden></span>
+        <div class="co-state-copy">
+          <strong id="co-state-title" class="co-state-title"></strong>
+          <p id="co-state-message" class="co-state-message"></p>
+        </div>
+      </div>
+
+      <div id="co-plan-section" class="co-plan-section">
+        <div class="co-divider" aria-hidden="true"></div>
+
+        <div class="co-plan-head">
+          <span class="co-section-label">Selected Plan</span>
+          <div
+            id="plan-switch-group"
+            class="co-switch"
+            role="tablist"
+            aria-label="Billing interval"
+            hidden
+          ></div>
+        </div>
+
+        <div class="co-plan-box">
+          <div class="co-plan-box__top">
+            <div class="co-plan-title-wrap">
+              <strong id="plan-name-val" class="co-plan-name">—</strong>
+              <span id="plan-popular-badge" class="co-badge co-badge--lime" hidden>Best Value</span>
+            </div>
+            <span id="plan-cycle-val" class="co-plan-duration">—</span>
+          </div>
+
+          <div class="co-price-row">
+            <strong id="plan-price-val" class="co-price tabular-nums">—</strong>
+            <span id="plan-currency-val" class="co-currency"></span>
+            <span id="plan-original-wrap" class="co-original-wrap" hidden>
+              <span id="plan-original-price" class="co-strike tabular-nums"></span>
+              <span id="plan-savings-badge" class="co-badge co-badge--blue"></span>
+            </span>
+          </div>
+
+          <p id="plan-validity-val" class="co-validity">Duration and billing details load from FitMate servers.</p>
+        </div>
+
+        <ul id="plan-features-list" class="co-features-list"></ul>
+      </div>
+
+      <dl id="co-receipt-list" class="co-receipt-list" hidden>
+        <div>
+          <dt>Plan</dt>
+          <dd id="success-plan-name">—</dd>
+        </div>
+        <div>
+          <dt>Amount</dt>
+          <dd id="success-amount-paid" class="tabular-nums">—</dd>
+        </div>
+        <div>
+          <dt>Subscription</dt>
+          <dd id="success-status">—</dd>
+        </div>
+        <div>
+          <dt>Valid Until</dt>
+          <dd id="success-expiry-date">—</dd>
+        </div>
+        <div>
+          <dt>Remaining</dt>
+          <dd id="success-validity">—</dd>
+        </div>
+        <div>
+          <dt>Reference</dt>
+          <dd id="success-reference" class="tabular-nums">—</dd>
+        </div>
+      </dl>
+
+      <div id="co-pay-section" class="co-pay-section">
+        <button type="button" id="pay-now-btn" class="btn btn--primary co-pay-btn" disabled>
+          Pay with Razorpay
+        </button>
+
+        <p class="co-trust-note">
+          <Icons name="shield" size={14} />
+          <span>Encrypted Razorpay checkout · UPI, Card &amp; NetBanking</span>
+        </p>
+      </div>
+    </article>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../../scripts/subscription-checkout';
+</script>
+
+<style>
+  .co-shell {
+    min-height: 100svh;
+    width: 100%;
+    padding: 1rem 0.875rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-x: clip;
+  }
+
+  @media (min-width: 640px) {
+    .co-shell {
+      padding: 2rem 1rem 3rem;
+      align-items: center;
+    }
+  }
+
+  .co-card {
+    width: 100%;
+    max-width: 27rem;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+  }
+
+  @media (min-width: 390px) {
+    .co-card {
+      padding: 1.35rem;
+    }
+  }
+
+  .co-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    min-width: 0;
+  }
+
+  .co-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-primary);
+  }
+
+  .co-gym-name {
+    font-size: clamp(1.2rem, 4.8vw, 1.45rem);
+    line-height: 1.18;
+    color: var(--text-primary);
+    word-break: break-word;
+  }
+
+  .co-gym-meta,
+  .co-gym-contact {
+    font-size: 0.82rem;
+    line-height: 1.38;
+    color: var(--text-muted);
+    word-break: break-word;
+  }
+
+  .co-gym-contact {
+    color: var(--text-secondary);
+    opacity: 0.88;
+  }
+
+  .co-status-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .co-status-item {
+    padding: 0.55rem 0.7rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-divider);
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    min-width: 0;
+  }
+
+  .co-status-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .co-status-pill {
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.25;
+    word-break: break-word;
+  }
+
+  .co-status-pill.is-neutral {
+    color: var(--text-secondary);
+  }
+
+  .co-status-pill.is-info {
+    color: var(--accent-primary);
+  }
+
+  .co-status-pill.is-warning {
+    color: #fbbf24;
+  }
+
+  .co-status-pill.is-error {
+    color: #fca5a5;
+  }
+
+  .co-status-pill.is-success {
+    color: var(--accent-lime);
+  }
+
+  .co-state-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.8rem 0.9rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background: rgba(163, 192, 255, 0.08);
+  }
+
+  .co-state-banner.is-error {
+    background: rgba(255, 82, 82, 0.12);
+    border-color: rgba(255, 82, 82, 0.42);
+  }
+
+  .co-state-banner.is-success {
+    background: rgba(57, 255, 20, 0.12);
+    border-color: rgba(57, 255, 20, 0.42);
+  }
+
+  .co-state-banner.is-warning {
+    background: rgba(251, 191, 36, 0.12);
+    border-color: rgba(251, 191, 36, 0.42);
+  }
+
+  .co-spinner {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.15rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(163, 192, 255, 0.25);
+    border-top-color: var(--accent-primary);
+    animation: co-spin 0.8s linear infinite;
+  }
+
+  @keyframes co-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .co-state-copy {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .co-state-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .co-state-message {
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: var(--text-secondary);
+  }
+
+  .co-divider {
+    height: 1px;
+    width: 100%;
+    background: var(--border-divider);
+  }
+
+  .co-plan-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    min-width: 0;
+  }
+
+  .co-plan-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+
+  .co-section-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .co-switch {
+    display: inline-flex;
+    padding: 0.2rem;
+    border-radius: var(--radius-pill);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-divider);
+    gap: 0.2rem;
+  }
+
+  :global(.co-switch-btn) {
+    min-height: 34px;
+    padding: 0.25rem 0.8rem;
+    border-radius: var(--radius-pill);
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  :global(.co-switch-btn.is-active) {
+    background: var(--accent-primary);
+    color: #0E0E11;
+    font-weight: 700;
+  }
+
+  .co-plan-box {
+    padding: 0.95rem 1rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .co-plan-box__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .co-plan-title-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .co-plan-name {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .co-plan-duration {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+  }
+
+  .co-badge {
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 0.18rem 0.5rem;
+    border-radius: var(--radius-pill);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .co-badge--lime {
+    background: rgba(57, 255, 20, 0.15);
+    color: var(--accent-lime);
+  }
+
+  .co-badge--blue {
+    background: rgba(163, 192, 255, 0.15);
+    color: var(--accent-primary);
+  }
+
+  .co-price-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .co-price {
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 6.5vw, 2rem);
+    line-height: 1.05;
+    color: var(--text-primary);
+  }
+
+  .co-currency {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .co-original-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .co-strike {
+    text-decoration: line-through;
+    color: var(--text-muted);
+    font-size: 0.86rem;
+  }
+
+  .co-validity {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--text-secondary);
+  }
+
+  .co-features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+    padding: 0 0.1rem;
+  }
+
+  :global(.co-feature-item) {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    line-height: 1.38;
+    color: var(--text-secondary);
+  }
+
+  :global(.co-feature-dot) {
+    color: var(--accent-lime);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .co-receipt-list {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+    padding: 0.95rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-divider);
+  }
+
+  .co-receipt-list > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .co-receipt-list dt {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .co-receipt-list dd {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: right;
+    word-break: break-word;
+  }
+
+  .co-pay-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .co-pay-btn {
+    width: 100%;
+    min-height: 52px;
+    justify-content: center;
+    font-size: 0.98rem;
+  }
+
+  .co-pay-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .co-trust-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: center;
+  }
+</style>

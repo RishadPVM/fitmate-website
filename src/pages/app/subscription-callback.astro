@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icons from '../../components/Icons.astro';
+import StoreBadges from '../../components/StoreBadges.astro';
+---
+
+<BaseLayout
+  title="Return to FitMate App | FitMate"
+  description="Return to the FitMate mobile application to verify your Gym Owner subscription status."
+  canonicalPath="/app/subscription-callback/"
+  isHome={false}
+  noIndex={true}
+  minimalChrome={true}
+>
+  <section class="app-callback-section" aria-labelledby="callback-heading">
+    <div class="container container--narrow">
+      <div class="surface-card app-callback-card">
+        <span id="callback-pill" class="status-pill status-pill--blue">Subscription Verification</span>
+        <h1 id="callback-heading" class="display-title">Returning to FitMate App...</h1>
+        <p id="callback-subtitle" class="lead">
+          Tap the button below if FitMate did not open automatically. Once inside the app, your live subscription status and validity dates are verified directly with FitMate servers.
+        </p>
+
+        <div class="app-callback-actions">
+          <a id="callback-open-app-btn" href="fitmate://subscription/callback" class="btn btn--lime">
+            <Icons name="arrow-right" size={16} />
+            Open FitMate App
+          </a>
+          <a id="callback-portal-btn" href="/subscription/" class="btn btn--secondary">
+            Back to Billing Portal
+          </a>
+        </div>
+
+        <div class="app-callback-fallback">
+          <h2>App Not Installed?</h2>
+          <p>
+            Install FitMate on Android or iOS and sign in with your registered Gym Owner account to access your dashboard.
+          </p>
+          <StoreBadges variant="compact" />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function initAppCallback(): void {
+    const params = new URLSearchParams(window.location.search);
+    const rawStatus = (params.get('status') || '').trim().toLowerCase();
+    const pill = document.getElementById('callback-pill');
+    const heading = document.getElementById('callback-heading');
+    const subtitle = document.getElementById('callback-subtitle');
+    const openBtn = document.getElementById('callback-open-app-btn') as HTMLAnchorElement | null;
+
+    const forwarded = new URLSearchParams();
+    ['status', 'orderId', 'paymentId', 'subscriptionId', 'reason'].forEach((key) => {
+      const val = params.get(key);
+      if (val) forwarded.set(key, val);
+    });
+    const deepHref = forwarded.toString()
+      ? `fitmate://subscription/callback?${forwarded.toString()}`
+      : 'fitmate://subscription/callback';
+    if (openBtn) {
+      openBtn.href = deepHref;
+    }
+
+    if (rawStatus === 'success') {
+      if (pill) {
+        pill.textContent = 'Payment Completed';
+        pill.className = 'status-pill status-pill--lime';
+      }
+      if (heading) heading.textContent = 'Open FitMate to Confirm Subscription';
+      if (subtitle) {
+        subtitle.textContent =
+          'Your checkout is complete. Tap "Open FitMate App" so FitMate verifies payment with our backend and unlocks your Gym Owner dashboard.';
+      }
+    } else if (rawStatus === 'failed') {
+      if (pill) pill.textContent = 'Payment Failed';
+      if (heading) heading.textContent = 'Payment Was Not Completed';
+      if (subtitle) {
+        subtitle.textContent =
+          'Return to FitMate to retry your subscription payment or select a different plan.';
+      }
+    } else if (rawStatus === 'cancelled') {
+      if (pill) pill.textContent = 'Checkout Cancelled';
+      if (heading) heading.textContent = 'Checkout Closed Before Payment';
+      if (subtitle) {
+        subtitle.textContent =
+          'No charges were applied. Open FitMate or return to the billing portal whenever you are ready to subscribe.';
+      }
+    }
+
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isMobile) {
+      window.setTimeout(() => {
+        window.location.href = deepHref;
+      }, 650);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', initAppCallback);
+</script>
+
+<style>
+  .app-callback-section {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: 1.5rem 0;
+  }
+
+  .app-callback-card {
+    max-width: 28rem;
+    margin: 0 auto;
+    padding: clamp(1.35rem, 4vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.1rem;
+  }
+
+  .app-callback-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .app-callback-fallback {
+    width: 100%;
+    margin-top: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-divider);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .app-callback-fallback h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .app-callback-fallback p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+</style>

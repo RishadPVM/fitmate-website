@@ -1,0 +1,221 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icons from '../../components/Icons.astro';
+---
+
+<BaseLayout
+  title="Gym Owner Subscription Checkout Portal | FitMate"
+  description="Sign in with your registered FitMate Gym Owner account to manage and activate your FitMate platform subscription securely."
+  canonicalPath="/subscription/"
+  isHome={false}
+  noIndex={true}
+>
+  <section class="page-hero portal-section" aria-labelledby="portal-heading">
+    <div class="container container--narrow">
+      <div class="portal-header">
+        <span class="status-pill status-pill--blue">Gym Owner Billing Portal</span>
+        <h1 id="portal-heading" class="display-title">Activate Your FitMate Gym Subscription.</h1>
+        <p class="lead">
+          Sign in with your registered Gym Owner email or phone number to generate a private, short-lived checkout session.
+        </p>
+      </div>
+
+      <div class="surface-card portal-card">
+        <form id="gym-checkout-login-form" class="portal-form" novalidate>
+          <div class="portal-field">
+            <label for="portal-email">Registered Email or Phone Number</label>
+            <input
+              id="portal-email"
+              name="emailOrPhone"
+              type="text"
+              autocomplete="username"
+              placeholder="owner@yourgym.com or 98XXXXXXXX"
+              required
+            />
+          </div>
+
+          <div class="portal-field">
+            <label for="portal-password">Account Password</label>
+            <input
+              id="portal-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Enter your Gym Owner password"
+              required
+            />
+          </div>
+
+          <div id="portal-error-box" class="portal-error" role="alert" hidden></div>
+
+          <button type="submit" id="portal-submit-btn" class="btn btn--primary portal-submit">
+            Continue to Secure Checkout
+            <Icons name="arrow-right" size={16} />
+          </button>
+
+          <p class="portal-security-note">
+            <Icons name="shield" size={15} />
+            <span>
+              Checkout sessions are short-lived, single-use, and verified on FitMate servers via Razorpay.
+            </span>
+          </p>
+        </form>
+
+        <div id="portal-active-card" class="portal-active" hidden>
+          <div class="portal-active__badge">
+            <Icons name="check" size={18} />
+            <span>Subscription Active</span>
+          </div>
+          <h2 id="portal-active-gym" class="portal-active__title">Your Gym</h2>
+          <p class="portal-active__desc">
+            Your FitMate Gym subscription is already active. Sign in inside the FitMate mobile app to access your dashboard.
+          </p>
+          <dl class="portal-active__meta">
+            <div>
+              <dt>Plan</dt>
+              <dd id="portal-active-plan">—</dd>
+            </div>
+            <div>
+              <dt>Valid Until</dt>
+              <dd id="portal-active-expiry">—</dd>
+            </div>
+          </dl>
+          <div class="portal-active__actions">
+            <a id="portal-open-app-btn" href="fitmate://login?role=gymOwner" class="btn btn--lime">
+              Open FitMate App
+            </a>
+            <a href="/app/login/" class="btn btn--secondary">Login Instructions</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../../scripts/subscription-portal';
+</script>
+
+<style>
+  .portal-section {
+    padding-top: clamp(6.5rem, 11vw, 8.5rem);
+    padding-bottom: clamp(4rem, 8vw, 6rem);
+  }
+
+  .portal-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    margin-bottom: 2rem;
+  }
+
+  .portal-card {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .portal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .portal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .portal-field label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .portal-field input {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-divider);
+    color: var(--text-primary);
+    font-size: 1rem;
+  }
+
+  .portal-field input:focus {
+    outline: 2px solid var(--accent-primary);
+    border-color: var(--accent-primary);
+  }
+
+  .portal-error {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 107, 107, 0.12);
+    border: 1px solid rgba(255, 107, 107, 0.4);
+    color: #ffb4b4;
+    font-size: 0.9rem;
+  }
+
+  .portal-submit {
+    width: 100%;
+  }
+
+  .portal-security-note {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  .portal-active {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .portal-active__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    align-self: flex-start;
+    padding: 0.35rem 0.8rem;
+    border-radius: var(--radius-pill);
+    background: rgba(57, 255, 20, 0.14);
+    color: var(--accent-lime);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .portal-active__title {
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  .portal-active__meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-divider);
+  }
+
+  .portal-active__meta dt {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .portal-active__meta dd {
+    margin: 0.25rem 0 0;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .portal-active__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+</style>

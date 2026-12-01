@@ -1,0 +1,19 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "<APPLE_TEAM_ID>.com.app.fitflow",
+        "paths": [
+          "/app/login",
+          "/app/login/*",
+          "/app/subscription-callback",
+          "/app/subscription-callback/*"
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": ["<APPLE_TEAM_ID>.com.app.fitflow"]
+  }
+}
